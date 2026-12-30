@@ -42,7 +42,7 @@
     if (document.activeElement === enterQuiet) return;   // let the quiet option handle its own key
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(true); }
   });
-  const pads = Array.from(loader.querySelectorAll(".loader__pad"));
+  const pads = Array.from(loader.querySelectorAll(".loader-pad"));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Paw geometry, in the traced artwork's units (2000 x 1125 canvas)
