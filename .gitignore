@@ -31,4 +31,4 @@ node_modules/
 *.log
 
 # Commercial font: not redistributed in this public repository
-/wp-content/themes/turtle-pond/assets/fonts/Might-Regular.woff2
+/wp-content/themes/turtle-pond/fonts/Might-Regular.woff2
