@@ -9,8 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<header class="tp-bar"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo turtle_pond_asset( 'logo.webp' ); ?>" alt="<?php bloginfo( 'name' ); ?>" width="166" height="76"></a></header>
-<main class="tp-content">
+<main class="inner-page">
 <?php if ( have_posts() ) : ?>
 	<?php while ( have_posts() ) : the_post(); ?>
 		<article <?php post_class(); ?>>

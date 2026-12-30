@@ -1,22 +1,13 @@
-<?php
-/**
- * Home page. Each section lives in template-parts/home.
- *
- * @package Turtle_Pond
- */
+<?php get_header(); ?>
 
-defined( 'ABSPATH' ) || exit;
+<main>
+    <?php
+    $sections = array( 'banner', 'welcome', 'stay', 'location', 'dining', 'experiences', 'journal' );
 
-get_header();
-get_template_part( 'template-parts/home/loader' );
-get_template_part( 'template-parts/home/header' );
-?>
-<main class="page" id="page">
-<?php
-foreach ( array( 'hero', 'welcome', 'stay', 'location', 'dining', 'experiences', 'journal', 'footer' ) as $section ) {
-	get_template_part( 'template-parts/home/' . $section );
-}
-?>
+    foreach ( $sections as $section ) :
+        get_template_part( 'components/inc/home', $section );
+    endforeach;
+    ?>
 </main>
-<?php
-get_footer();
+
+<?php get_footer(); ?>

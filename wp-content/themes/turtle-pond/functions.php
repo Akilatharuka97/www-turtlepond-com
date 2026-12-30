@@ -7,9 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Escaped URL of a file in the theme's assets folder. */
-function turtle_pond_asset( $file ) {
-	return esc_url( get_theme_file_uri( 'assets/' . $file ) );
+/** Escaped URL of a file in the theme's images folder. */
+function turtle_pond_image( $file ) {
+	return esc_url( get_theme_file_uri( 'images/' . $file ) );
+}
+
+/** Escaped URL of a file in the theme's videos folder. */
+function turtle_pond_video( $file ) {
+	return esc_url( get_theme_file_uri( 'videos/' . $file ) );
+}
+
+/** Link to a home page section, from the home page or from any other page. */
+function turtle_pond_anchor( $section ) {
+	return esc_url( ( is_front_page() ? '' : home_url( '/' ) ) . '#' . $section );
 }
 
 /** Version a theme file by its modification time, so browsers pick up changes. */
@@ -31,14 +41,16 @@ add_action(
 	function () {
 		wp_enqueue_style( 'turtle-pond-fonts', 'https://fonts.googleapis.com/css2?family=Dorsa&family=Inter:wght@200;400;500;600;700;800&family=Playfair+Display:wght@400&family=Vidaloka&display=swap', array(), null );
 
-		if ( ! is_front_page() ) {
-			wp_enqueue_style( 'turtle-pond', get_stylesheet_uri(), array(), turtle_pond_version( 'style.css' ) );
-			return;
+		wp_enqueue_style( 'turtle-pond-style', get_theme_file_uri( 'sass/style.min.css' ), array(), turtle_pond_version( 'sass/style.min.css' ) );
+		if ( is_front_page() ) {
+			wp_enqueue_style( 'turtle-pond-home', get_theme_file_uri( 'sass/home.min.css' ), array( 'turtle-pond-style' ), turtle_pond_version( 'sass/home.min.css' ) );
 		}
 
-		wp_enqueue_style( 'turtle-pond-home', get_theme_file_uri( 'css/style.css' ), array(), turtle_pond_version( 'css/style.css' ) );
-		foreach ( array( 'loader', 'sound', 'ripple', 'main' ) as $name ) {
-			wp_enqueue_script( "turtle-pond-$name", get_theme_file_uri( "js/$name.js" ), array(), turtle_pond_version( "js/$name.js" ), true );
+		// Owl Carousel lives in libraries.js; the page scripts are in scripts.js.
+		$scripts = is_front_page() ? array( 'libraries', 'loader', 'sound', 'ripple', 'scripts' ) : array( 'libraries', 'ripple', 'scripts' );
+		foreach ( $scripts as $name ) {
+			$deps = in_array( $name, array( 'libraries', 'scripts' ), true ) ? array( 'jquery' ) : array();
+			wp_enqueue_script( "turtle-pond-$name", get_theme_file_uri( "js/$name.js" ), $deps, turtle_pond_version( "js/$name.js" ), true );
 		}
 	}
 );
@@ -64,14 +76,6 @@ add_filter(
 	}
 );
 
-/* The design uses .page for its scaled stage, so <body> must not carry that class. */
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		return is_front_page() ? array_diff( $classes, array( 'page' ) ) : $classes;
-	}
-);
-
 add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
@@ -86,7 +90,7 @@ add_action(
 			return;
 		}
 		echo '<meta name="description" content="' . esc_attr( "Turtle Pond, Wilpattu: handcrafted villas on the edge of Sri Lanka's largest national park." ) . '">' . "\n";
-		echo '<link rel="preload" as="image" href="' . turtle_pond_asset( 'hero.webp' ) . '">' . "\n";
+		echo '<link rel="preload" as="image" href="' . turtle_pond_image( 'hero.webp' ) . '">' . "\n";
 	},
 	1
 );
