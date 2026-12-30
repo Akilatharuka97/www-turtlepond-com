@@ -1,0 +1,31 @@
+# WordPress core (install the version listed in README.md)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/readme.html
+/local-xdebuginfo.php
+
+# Environment-specific configuration and credentials
+/.htaccess
+.env
+.env.*
+
+# Generated content
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/debug.log
+
+# Database dumps contain user accounts and password hashes
+*.sql
+*.sql.gz
+
+# Host-managed plugins
+/wp-content/mu-plugins/hostinger-*.php
+
+node_modules/
+.DS_Store
+*.log
