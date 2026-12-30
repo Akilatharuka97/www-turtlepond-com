@@ -106,3 +106,19 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Favicon. Used until a Site Icon is chosen in Settings > General.
+ */
+function turtle_pond_site_icon( $url, $size ) {
+	if ( $url ) {
+		return $url;
+	}
+	foreach ( array( 32, 180, 192, 270 ) as $file_size ) {
+		if ( $size <= $file_size ) {
+			return get_theme_file_uri( "images/favicon/favicon-$file_size.png" );
+		}
+	}
+	return get_theme_file_uri( 'images/favicon/favicon-512.png' );
+}
+add_filter( 'get_site_icon_url', 'turtle_pond_site_icon', 10, 2 );
