@@ -1,0 +1,17 @@
+/*
+Theme Name: Turtle Pond
+Description: Custom theme for Turtle Pond, Wilpattu. The home page follows the supplied 1920px design.
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 7.4
+Text Domain: turtle-pond
+*/
+
+/* Styles for posts, pages and the 404 screen. The home page uses css/style.css. */
+body { margin: 0; background: #12231a; color: #f5f1ea; font: 17px/1.7 "Inter", system-ui, sans-serif; }
+a { color: #f2c12e; }
+img { max-width: 100%; height: auto; }
+.tp-bar { padding: 28px 24px; text-align: center; }
+.tp-content { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
+.tp-content h1, .tp-content h2 { font-family: "Playfair Display", serif; font-weight: 400; line-height: 1.1; }
+.tp-content h1 { font-size: clamp(36px, 6vw, 64px); }
