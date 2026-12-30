@@ -1,0 +1,243 @@
+.common-heading {
+    font-family: $playfair;
+    font-weight: 400;
+    font-size: 42px;
+    line-height: 40px;
+    letter-spacing: -2.6px;
+    text-transform: uppercase;
+    color: $cream;
+}
+
+.eyebrow {
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 1.92px;
+    text-transform: uppercase;
+}
+
+.desc {
+    font-size: 15px;
+    line-height: 25px;
+    letter-spacing: -.15px;
+    color: rgba($cream, .75);
+
+    // The design splits these paragraphs mid-sentence: let them flow on small screens
+    p {
+        display: inline;
+    }
+}
+
+.might {
+    font-family: $might;
+}
+
+// Vidaloka is wider than Might: condense it if the licensed font is missing
+.no-might .might {
+    display: inline-block;
+    transform: scaleX(.66);
+    transform-origin: 0 50%;
+    margin-right: -.34em;
+}
+
+.common-btn {
+    display: inline-block;
+    padding: 10px 0;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2.16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: $bone;
+
+    &::after {
+        content: "";
+        display: block;
+        height: 1px;
+        margin-top: 6px;
+        background: currentColor;
+        transform: scaleX(1);
+        transform-origin: right;
+        transition: transform .6s $ease-out;
+    }
+}
+
+.yellow-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 30px;
+    border: 1px solid rgba($ink, .7);
+    border-radius: 5px;
+    background-color: $sun;
+    color: $ink;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2.16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition: background-color .6s $ease-out;
+
+    // A soft light passes across the button once on hover
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(105deg, transparent 30%, rgba($white, .55) 50%, transparent 70%) no-repeat;
+        background-size: 250% 100%;
+        background-position: 150% 0;
+        pointer-events: none;
+    }
+
+    &:hover {
+        background-color: #e9b523;
+
+        &::before {
+            background-position: -60% 0;
+            transition: background-position 1.1s $ease-out;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $sun;
+        outline-offset: 4px;
+    }
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+}
+
+.slider-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider-count {
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 1.92px;
+    white-space: nowrap;
+}
+
+.round-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .5s $ease-out, border-color .4s;
+
+    img {
+        width: 20px;
+        height: 20px;
+        transition: transform .4s $ease-out, opacity .4s;
+    }
+
+    &:active {
+        transform: scale(.94);
+    }
+
+    &[disabled] {
+        pointer-events: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .common-heading {
+        font-size: 56px;
+        line-height: 52px;
+        letter-spacing: -4px;
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .common-heading {
+        font-size: get-vw(70px);
+        line-height: get-vw(62px);
+        letter-spacing: get-vw(-5.6px);
+    }
+
+    .eyebrow {
+        font-size: get-vw(12px);
+        letter-spacing: get-vw(1.92px);
+        white-space: pre;
+    }
+
+    .desc {
+        font-size: get-vw(15px);
+        line-height: get-vw(26px);
+        letter-spacing: get-vw(-.15px);
+
+        p {
+            display: block;
+        }
+    }
+
+    .common-btn {
+        padding: 0;
+        font-size: get-vw(12px);
+        letter-spacing: get-vw(2.16px);
+
+        &::after {
+            margin-top: get-vw(6px);
+            transform: scaleX(0);
+        }
+
+        &:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+    }
+
+    .yellow-btn {
+        min-height: 0;
+        padding: get-vw(18px) get-vw(40px);
+        border-radius: get-vw(5px);
+        font-size: get-vw(12px);
+        letter-spacing: get-vw(2.16px);
+    }
+
+    .btn-group {
+        flex-wrap: nowrap;
+        gap: get-vw(32px);
+    }
+
+    .slider-count {
+        font-size: get-vw(12px);
+        letter-spacing: get-vw(1.92px);
+    }
+
+    .round-btn {
+        width: get-vw(48px);
+        height: get-vw(48px);
+
+        img {
+            width: get-vw(20px);
+            height: get-vw(20px);
+        }
+
+        &:hover {
+            transform: scale(1.08);
+        }
+
+        &.prev:hover img {
+            transform: translateX(get-vw(-3px));
+        }
+
+        &.next:hover img {
+            transform: translateX(get-vw(3px));
+        }
+    }
+}

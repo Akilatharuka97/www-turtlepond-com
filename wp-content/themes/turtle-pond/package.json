@@ -1,0 +1,11 @@
+{
+  "name": "turtle-pond",
+  "private": true,
+  "scripts": {
+    "build": "sass --style=compressed --silence-deprecation=import sass/style.scss:sass/style.min.css sass/home.scss:sass/home.min.css",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

@@ -1,0 +1,104 @@
+.cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 600;
+    pointer-events: none;
+    display: none;
+    mix-blend-mode: difference;
+
+    &.is-label,
+    &.is-link {
+        mix-blend-mode: normal;
+    }
+
+    &.is-hidden {
+        opacity: 0;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        will-change: transform;
+    }
+
+    .cursor-dot {
+        width: 6px;
+        height: 6px;
+        margin: -3px 0 0 -3px;
+        background: $white;
+    }
+
+    .cursor-ring {
+        width: 40px;
+        height: 40px;
+        margin: -20px 0 0 -20px;
+        border: 1.5px solid $white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: width .45s $ease-out, height .45s $ease-out, margin .45s $ease-out, background .45s, border-color .45s;
+    }
+
+    .cursor-label {
+        font-weight: 700;
+        font-size: 10px;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: $ink;
+        opacity: 0;
+        transition: opacity .3s;
+        white-space: nowrap;
+    }
+
+    &.is-link {
+        .cursor-ring {
+            width: 64px;
+            height: 64px;
+            margin: -32px 0 0 -32px;
+            border-color: rgba($white, .9);
+            box-shadow: 0 0 0 1px rgba($ink, .35), inset 0 0 0 1px rgba($ink, .35);
+        }
+
+        .cursor-dot {
+            opacity: 0;
+        }
+    }
+
+    &.is-label {
+        .cursor-ring {
+            width: 92px;
+            height: 92px;
+            margin: -46px 0 0 -46px;
+            background: $sun;
+            border-color: $sun;
+        }
+
+        .cursor-label {
+            opacity: 1;
+        }
+
+        .cursor-dot {
+            opacity: 0;
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .has-cursor {
+
+        &,
+        a,
+        button,
+        .owl-grab {
+            cursor: none;
+        }
+
+        .cursor {
+            display: block;
+        }
+    }
+}

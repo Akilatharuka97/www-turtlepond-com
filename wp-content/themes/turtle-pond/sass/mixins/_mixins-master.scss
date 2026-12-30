@@ -1,0 +1,23 @@
+// Design px (1920px wide layout) to vw. Used from 1200px up.
+@function get-vw($target) {
+    @return calc($target / 1920px) * 100vw;
+}
+
+// Position inside the map, from the design's page coordinates.
+// The map is 955 x 1188 and starts at 965, 3293.
+@function map-x($x) {
+    @return calc(($x - 965px) / 955px) * 100%;
+}
+
+@function map-y($y) {
+    @return calc(($y - 3293px) / 1188px) * 100%;
+}
+
+// Place an element by its four insets. Also works for images.
+@mixin inset-box($top, $right, $bottom, $left) {
+    position: absolute;
+    top: $top;
+    left: $left;
+    width: 100% - $left - $right;
+    height: 100% - $top - $bottom;
+}

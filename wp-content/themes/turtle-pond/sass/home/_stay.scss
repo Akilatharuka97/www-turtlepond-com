@@ -1,0 +1,262 @@
+.stay {
+    .wrapper {
+        position: relative;
+        padding: 50px 20px 60px;
+        text-align: center;
+    }
+
+    .section-no {
+        margin-bottom: 18px;
+        color: rgba($bone, .8);
+    }
+
+    .common-heading {
+        color: $white;
+    }
+
+    > .wrapper > .desc {
+        max-width: 460px;
+        margin: 18px auto 0;
+        color: rgba($white, .75);
+    }
+
+    .villas {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 60px;
+        margin-top: 40px;
+        text-align: left;
+    }
+
+    .villa {
+        .villa-media {
+            position: relative;
+            display: block;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #1f3326;
+
+            img {
+                width: 100%;
+                height: auto;
+                // The photos are saved squashed: this ratio puts them right
+                aspect-ratio: 697 / 420;
+                object-fit: fill;
+                transition: filter .8s $ease-out;
+            }
+
+            .villa-no {
+                position: absolute;
+                right: 18px;
+                top: 18px;
+                font-weight: 500;
+                font-size: 12px;
+                letter-spacing: 1.92px;
+                color: rgba($white, .9);
+            }
+        }
+
+        .villa-type {
+            margin-top: 20px;
+            font-size: 14px;
+            color: rgba($bone, .5);
+        }
+
+        .villa-name {
+            margin-top: 6px;
+            font-family: $playfair;
+            font-size: 28px;
+            line-height: 36px;
+            letter-spacing: -1.4px;
+            text-transform: uppercase;
+            color: $white;
+        }
+
+        .desc {
+            margin-top: 8px;
+            color: rgba($bone, .75);
+        }
+
+        .specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: 20px 0 24px;
+            border-top: 1px solid rgba($bone, .14);
+            border-bottom: 1px solid rgba($bone, .14);
+
+            .spec {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 12px 0;
+
+                &:first-child {
+                    grid-column: 1 / -1;
+                    border-bottom: 1px solid rgba($bone, .14);
+                }
+
+                &:last-child {
+                    padding-left: 18px;
+                    border-left: 1px solid rgba($bone, .14);
+                }
+            }
+
+            .spec-key {
+                font-weight: 500;
+                font-size: 11px;
+                letter-spacing: 1.76px;
+                text-transform: uppercase;
+                color: rgba($bone, .6);
+            }
+
+            .spec-value {
+                font-size: 15px;
+
+                i {
+                    margin: 0 8px;
+                    font-style: normal;
+                    font-weight: 200;
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .stay {
+        .wrapper {
+            padding: 70px 40px 80px;
+        }
+
+        .villas {
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .stay {
+        .wrapper {
+            height: get-vw(1250px);
+            padding: 0;
+        }
+
+        .section-no {
+            position: absolute;
+            left: get-vw(920px);
+            top: get-vw(28px);
+            margin: 0;
+        }
+
+        .common-heading {
+            position: absolute;
+            left: get-vw(619px);
+            top: get-vw(91px);
+            width: get-vw(683px);
+        }
+
+        > .wrapper > .desc {
+            position: absolute;
+            left: get-vw(730px);
+            top: get-vw(244px);
+            width: get-vw(460px);
+            max-width: none;
+            margin: 0;
+        }
+
+        .villas {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(339px);
+            grid-template-columns: get-vw(697px) get-vw(697px);
+            gap: get-vw(40px);
+            margin: 0;
+        }
+
+        .villa {
+            .villa-media {
+                border-radius: get-vw(5px);
+
+                img {
+                    height: get-vw(420px);
+                }
+
+                .villa-no {
+                    left: get-vw(653px);
+                    right: auto;
+                    top: get-vw(30px);
+                    font-size: get-vw(12px);
+                    letter-spacing: get-vw(1.92px);
+                }
+
+                &:hover img {
+                    filter: brightness(1.08) saturate(1.06);
+                }
+            }
+
+            .villa-type {
+                margin: get-vw(26px) 0 0;
+                font-size: get-vw(14px);
+                line-height: get-vw(17px);
+            }
+
+            .villa-name {
+                margin: get-vw(14px) 0 0 get-vw(-4px);
+                font-size: get-vw(36px);
+                line-height: get-vw(50px);
+                letter-spacing: get-vw(-1.8px);
+                white-space: nowrap;
+            }
+
+            .desc {
+                width: get-vw(603px);
+                margin-top: get-vw(11px);
+            }
+
+            &:first-child .desc {
+                width: get-vw(560px);
+            }
+
+            .specs {
+                display: flex;
+                height: get-vw(61px);
+                margin: get-vw(22px) 0 get-vw(30px);
+
+                .spec {
+                    gap: get-vw(4px);
+                    width: get-vw(240.67px);
+                    padding: get-vw(12px) 0 get-vw(12px) get-vw(24px);
+                    border-left: 1px solid rgba($bone, .14);
+                    white-space: nowrap;
+
+                    &:first-child {
+                        width: get-vw(215.67px);
+                        padding-left: 0;
+                        border: 0;
+                    }
+                }
+
+                .spec-key {
+                    font-size: get-vw(11px);
+                    letter-spacing: get-vw(1.76px);
+                }
+
+                .spec-value {
+                    font-size: get-vw(15px);
+
+                    i {
+                        margin: 0 get-vw(8px);
+                    }
+                }
+            }
+
+            .yellow-btn {
+                width: get-vw(290px);
+                padding: get-vw(17px) get-vw(28px);
+            }
+        }
+    }
+}

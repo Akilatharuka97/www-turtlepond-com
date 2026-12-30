@@ -1,0 +1,114 @@
+@font-face {
+    // Might Regular (Funtype Co.), used for the display numerals
+    font-family: "Might";
+    src: url("../fonts/Might-Regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: $ink;
+    color: $bone;
+    font-family: $inter;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+p,
+h1,
+h2,
+h3,
+ul {
+    margin: 0;
+    padding: 0;
+    font-weight: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// The page scrolls natively. On desktop scripts.js fixes it and moves it smoothly.
+.scroll-spacer {
+    display: none;
+}
+
+.smooth-page {
+    position: relative;
+    overflow: hidden;
+    background: $ink;
+
+    &.is-smooth {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        will-change: transform;
+    }
+}
+
+.has-smooth-page .scroll-spacer {
+    display: block;
+    width: 1px;
+}
+
+.bg-video {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

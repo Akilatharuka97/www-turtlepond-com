@@ -1,0 +1,366 @@
+.dining {
+    background: $forest;
+
+    .wrapper {
+        position: relative;
+        padding: 70px 20px;
+        overflow: hidden;
+    }
+
+    .content {
+        position: relative;
+
+        .section-no {
+            margin-bottom: 18px;
+            color: rgba($bone, .8);
+        }
+
+        .desc {
+            margin: 20px 0 24px;
+        }
+    }
+
+    // Hoppers and the plate over the yellow disc
+    .visual {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        aspect-ratio: 1 / 1;
+        margin: 40px auto 20px;
+
+        .orbit {
+            position: absolute;
+            inset: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                animation: spin 90s linear infinite;
+            }
+        }
+
+        .disc {
+            position: absolute;
+            left: 2%;
+            top: 26%;
+            width: 60%;
+            height: 60%;
+        }
+
+        .hoppers {
+            position: absolute;
+            left: 14%;
+            top: 0;
+            width: 48%;
+            height: 48%;
+            border-radius: 50%;
+
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .palm-clip {
+            position: absolute;
+            right: -110px;
+            bottom: -120px;
+            width: 420px;
+            pointer-events: none;
+        }
+
+        .palm {
+            width: 100%;
+            height: auto;
+            transform-origin: 94% 98%;
+        }
+
+        .plate-box {
+            position: absolute;
+            left: 28%;
+            top: 26%;
+            width: 72%;
+            aspect-ratio: 549 / 559;
+            // Stops the slider inside from widening the box
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .plate-reveal {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 18px rgba(0, 0, 0, .5));
+        }
+
+        .plate {
+            width: 100%;
+            height: 100%;
+            transform-origin: 50.02% 50.34%;
+        }
+    }
+
+    .dining-slider {
+
+        &,
+        .owl-stage-outer,
+        .owl-stage,
+        .owl-item,
+        .item {
+            height: 100%;
+        }
+
+        // The plate turns, so its corners need to stay visible
+        .owl-stage-outer {
+            border-radius: 50%;
+        }
+
+        .plate-spin {
+            position: relative;
+            height: 100%;
+            transform-origin: 50.02% 50.34%;
+            animation: spin 48s linear infinite;
+
+            img {
+                position: absolute;
+                left: 4.54%;
+                top: 0;
+                width: 90.92%;
+                height: 119.14%;
+                max-width: none;
+            }
+        }
+    }
+
+    .slider-nav {
+        position: relative;
+        justify-content: center;
+        margin-bottom: 30px;
+
+        .slider-count {
+            margin-right: 10px;
+            color: rgba($bone, .8);
+        }
+
+        .prev {
+            border: 1px solid rgba($cream, .5);
+        }
+
+        .next {
+            background: $white;
+            border: 1px solid $sage;
+        }
+    }
+
+    .meals {
+        position: relative;
+
+        .meal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba($cream, .15);
+            white-space: nowrap;
+        }
+
+        .meal-name {
+            font-family: $playfair;
+            font-size: 22px;
+            color: $cream;
+        }
+
+        .meal-time {
+            font-size: 13px;
+            color: rgba($cream, .9);
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (min-width: 768px) {
+    .dining {
+        .wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 40px;
+            padding: 90px 40px;
+        }
+
+        .content {
+            grid-row: 1 / 3;
+        }
+
+        .visual {
+            margin-top: 0;
+        }
+
+        .slider-nav {
+            grid-column: 2;
+            margin: 0;
+        }
+
+        .meals {
+            grid-column: 1 / -1;
+            margin-top: 40px;
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .dining {
+        .wrapper {
+            display: block;
+            height: get-vw(1000px);
+            padding: 0;
+            overflow: visible;
+        }
+
+        .content {
+            position: static;
+
+            .section-no {
+                position: absolute;
+                left: get-vw(241px);
+                top: get-vw(149px);
+                margin: 0;
+            }
+
+            .common-heading {
+                position: absolute;
+                left: get-vw(236px);
+                top: get-vw(204px);
+                width: get-vw(440px);
+            }
+
+            .desc {
+                position: absolute;
+                left: get-vw(243px);
+                top: get-vw(422px);
+                width: get-vw(350px);
+                margin: 0;
+            }
+
+            .btn-group {
+                position: absolute;
+                left: get-vw(243px);
+                top: get-vw(592px);
+            }
+
+            .yellow-btn {
+                border: 0;
+            }
+        }
+
+        .visual {
+            position: static;
+            width: auto;
+            max-width: none;
+            aspect-ratio: auto;
+            margin: 0;
+
+            .orbit {
+                inset: auto;
+                left: get-vw(620px);
+                top: get-vw(96px);
+                width: get-vw(600px);
+                height: get-vw(600px);
+            }
+
+            .disc {
+                left: get-vw(680px);
+                top: get-vw(156px);
+                width: get-vw(480px);
+                height: get-vw(480px);
+            }
+
+            .hoppers {
+                left: get-vw(938px);
+                top: get-vw(156px);
+                width: get-vw(480px);
+                height: get-vw(480px);
+            }
+
+            // Ends with the section, so the frond's cut edge stays hidden
+            .palm-clip {
+                left: 0;
+                right: auto;
+                bottom: 0;
+                z-index: 2;
+                width: 100%;
+                height: get-vw(1581px);
+                overflow: hidden;
+
+                .palm-box {
+                    position: absolute;
+                    left: get-vw(462px);
+                    top: get-vw(398px);
+                    width: get-vw(1458px);
+                    height: get-vw(1183px);
+                }
+
+                .palm {
+                    height: 100%;
+                    will-change: transform;
+                }
+            }
+
+            .plate-box {
+                left: get-vw(1164px);
+                top: get-vw(114px);
+                z-index: 3;
+                width: get-vw(549px);
+                height: get-vw(559px);
+                aspect-ratio: auto;
+            }
+
+            .plate-reveal {
+                filter: drop-shadow(0 0 get-vw(25px) rgba(0, 0, 0, .5));
+
+                &:hover .plate-spin {
+                    animation-duration: 16s;
+                }
+            }
+        }
+
+        .meals {
+            position: absolute;
+            left: get-vw(771px);
+            top: get-vw(309px);
+            z-index: 1;
+            width: get-vw(357px);
+            margin: 0;
+
+            .meal {
+                padding: get-vw(14px) 0;
+            }
+
+            .meal-name {
+                font-size: get-vw(22px);
+            }
+
+            .meal-time {
+                font-size: get-vw(13px);
+            }
+        }
+
+        .slider-nav {
+            position: absolute;
+            left: get-vw(1082px);
+            top: get-vw(692px);
+            z-index: 3;
+            gap: get-vw(12px);
+
+            .slider-count {
+                width: get-vw(72px);
+                margin: 0;
+            }
+        }
+    }
+}

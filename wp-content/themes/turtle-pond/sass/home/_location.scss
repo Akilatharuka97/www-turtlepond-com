@@ -1,0 +1,739 @@
+.location {
+    .wrapper {
+        position: relative;
+        padding: 60px 20px 40px;
+    }
+
+    .section-no {
+        margin-bottom: 18px;
+        color: rgba($cream, .8);
+    }
+
+    .content {
+        .desc {
+            margin-top: 20px;
+        }
+
+        .getting-here {
+            margin: 36px 0 14px;
+            color: $sage;
+        }
+
+        .common-btn {
+            margin-top: 16px;
+            color: $cream;
+        }
+    }
+
+    .distances {
+        border-bottom: 1px solid rgba($cream, .15);
+
+        .distance {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-top: 1px solid rgba($cream, .15);
+
+            .distance-value {
+                flex: none;
+                width: 125px;
+                font-family: $playfair;
+                font-size: 32px;
+                line-height: 36px;
+                letter-spacing: -.8px;
+                white-space: nowrap;
+                color: $cream;
+
+                span {
+                    font-family: $vidaloka;
+                    color: $sun;
+                }
+            }
+
+            .distance-text {
+                font-size: 15px;
+                line-height: 22px;
+                letter-spacing: -.15px;
+                color: rgba($cream, .75);
+            }
+
+            .note {
+                margin-top: 4px;
+                font-weight: 500;
+                font-size: 10px;
+                line-height: 14px;
+                letter-spacing: 1.4px;
+                text-transform: uppercase;
+                color: rgba($cream, .45);
+            }
+        }
+    }
+
+    // Everything in the map is placed in %, so it scales with the map's width.
+    // The left margin leaves room for the labels that sit outside the map.
+    .map {
+        position: relative;
+        aspect-ratio: 955 / 1188;
+        margin: 36px -20px 0 40px;
+
+        img {
+            max-width: none;
+        }
+
+        .map-frame,
+        .map-pins {
+            position: absolute;
+            inset: 0;
+        }
+
+        .map-frame {
+            overflow: hidden;
+        }
+
+        .map-graticule {
+            @include inset-box(-12.63%, -.19%, -.42%, 2.07%);
+        }
+
+        .map-sea {
+            @include inset-box(.67%, 25.57%, 10.44%, 8.25%);
+        }
+
+        .map-island {
+            @include inset-box(4.04%, 29.65%, 13.8%, 12.44%);
+
+            img {
+                @include inset-box(0%, -.1%, 0%, 0%);
+            }
+        }
+
+        .map-land {
+            @include inset-box(4.88%, 30.6%, 14.56%, 15.37%);
+
+            img {
+                @include inset-box(0%, 0%, 0%, -.12%);
+            }
+        }
+
+        .map-park-fill {
+            @include inset-box(28.07%, 70.44%, 60.73%, 16.84%);
+        }
+
+        .map-park-hatch {
+            @include inset-box(28.11%, 59.56%, 60.86%, 3.6%);
+            -webkit-mask: url("../images/map-hatch-mask.svg") 55% 25.5% / 34.68% 101.5% no-repeat;
+            mask: url("../images/map-hatch-mask.svg") 55% 25.5% / 34.68% 101.5% no-repeat;
+
+            img {
+                @include inset-box(-.27%, -.1%, -.27%, -.1%);
+            }
+        }
+
+        .map-park-boundary {
+            @include inset-box(28.07%, 70.39%, 60.73%, 16.84%);
+
+            img {
+                @include inset-box(-.52%, -.6%, -.5%, -.49%);
+            }
+        }
+
+        .map-routes {
+            @include inset-box(35.98%, 58.97%, 35.02%, 16.55%);
+
+            img {
+                @include inset-box(0%, -.15%, 0%, -.43%);
+            }
+        }
+
+        .map-connector {
+            @include inset-box(7.05%, 27.85%, 59.72%, 15.01%);
+
+            img {
+                @include inset-box(-.11%, 0%, -.13%, 0%);
+            }
+        }
+
+        .map-loupe {
+            @include inset-box(4.38%, 15.41%, 69.02%, 51.5%);
+
+            .loupe-bg {
+                @include inset-box(2.53%, 2.53%, 2.53%, 2.53%);
+            }
+
+            .loupe-content {
+                @include inset-box(-21.2%, -20.57%, -21.2%, -3.16%);
+                -webkit-mask: url("../images/map-loupe-mask.svg") 19.78% 50% / 76.73% 66.67% no-repeat;
+                mask: url("../images/map-loupe-mask.svg") 19.78% 50% / 76.73% 66.67% no-repeat;
+
+                img {
+                    @include inset-box(-.11%, -.13%, -.11%, -.15%);
+                }
+            }
+
+            .loupe-ring-inner {
+                @include inset-box(2.36%, 2.36%, 2.36%, 2.36%);
+            }
+
+            .loupe-ring-outer {
+                @include inset-box(-.16%, -.16%, -.16%, -.16%);
+            }
+        }
+
+        .map-north {
+            @include inset-box(84.68%, 17.72%, 13.8%, 81.03%);
+        }
+
+        .map-pins > * {
+            position: absolute;
+        }
+
+        // Pins are centred on their point, so they can change size
+        .pin {
+            width: 12px;
+            height: 12px;
+            margin: -6px 0 0 -6px;
+        }
+
+        .dot {
+            width: 3px;
+            height: 3px;
+        }
+
+        .place {
+            margin-left: 9px;
+            transform: translateY(-50%);
+            font-weight: 600;
+            font-size: 9px;
+            line-height: 12px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba($bone, .72);
+        }
+
+        .place-dim {
+            font-weight: 500;
+            color: rgba($bone, .45);
+        }
+
+        .place-airport,
+        .place-colombo,
+        .place-kalpitiya,
+        .place-trincomalee {
+            margin-left: -9px;
+            transform: translate(-100%, -50%);
+        }
+
+        $pins: (
+            airport 1140.2px 4003px,
+            colombo 1134px 4065.5px,
+            anuradhapura 1267.7px 3720.5px,
+            sigiriya 1356.9px 3808.8px,
+            kandy 1325.9px 3975.5px,
+            kalpitiya 1110.4px 3740.5px,
+        );
+
+        @each $name, $x, $y in $pins {
+
+            .pin-#{$name},
+            .place-#{$name} {
+                left: map-x($x);
+                top: map-y($y);
+            }
+        }
+
+        $towns: (
+            jaffna 1171.1px 3383px,
+            trincomalee 1473.3px 3655.5px,
+            galle 1223.1px 4290.5px,
+        );
+
+        @each $name, $x, $y in $towns {
+
+            .dot-#{$name},
+            .place-#{$name} {
+                left: map-x($x);
+                top: map-y($y);
+            }
+        }
+
+        // Too small to read on a phone
+        .dot-trincomalee,
+        .place-trincomalee,
+        .degree,
+        .park-meta,
+        .loupe-label,
+        .map-caption,
+        .map-scale,
+        .map-north {
+            display: none;
+        }
+
+        .degree {
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba($bone, .28);
+        }
+
+        $degrees: (
+            e80 1174.6px 4339px,
+            e81 1422.3px 4339px,
+            n9 988.8px 3531px,
+            n8 988.8px 3781px,
+            n7 988.8px 4031px,
+            n6 988.8px 4281px,
+        );
+
+        @each $name, $x, $y in $degrees {
+            .degree-#{$name} {
+                left: map-x($x);
+                top: map-y($y);
+            }
+        }
+
+        .leader-wilpattu {
+            left: map-x(1090.75px);
+            top: map-y(3605.56px);
+            width: calc(56.5 / 955) * 100%;
+            height: calc(32.87 / 1188) * 100%;
+        }
+
+        .leader-turtle-pond {
+            left: map-x(955.8px);
+            top: map-y(3741.21px);
+            width: calc(269.1 / 955) * 100%;
+            height: calc(94.29 / 1188) * 100%;
+        }
+
+        .park-name {
+            left: map-x(1085px);
+            top: map-y(3579px);
+            transform: translate(-100%, -50%);
+            font-family: $playfair;
+            font-size: 14px;
+            letter-spacing: -.5px;
+            text-transform: uppercase;
+            color: $white;
+        }
+
+        .tp-marker {
+            left: map-x(1226.8px);
+            top: map-y(3734px);
+            width: 28px;
+            height: 28px;
+            margin: -14px 0 0 -14px;
+
+            img {
+                position: relative;
+                width: 100%;
+                height: 100%;
+            }
+
+            .pulse {
+                position: absolute;
+                inset: 0;
+                border: 1px solid $sun;
+                border-radius: 50%;
+                animation: pulse 2.8s $ease-out infinite;
+            }
+
+            .pulse-late {
+                animation-delay: 1.4s;
+            }
+        }
+
+        .tp-name {
+            left: map-x(955.8px);
+            top: map-y(3835px);
+            margin: -21px 0 0 -26px;
+            font-family: $playfair;
+            font-size: 16px;
+            letter-spacing: -.8px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: $sun;
+        }
+
+        .tp-coords {
+            left: map-x(955.8px);
+            top: map-y(3835px);
+            margin: 5px 0 0 -26px;
+            font-weight: 600;
+            font-size: 8px;
+            letter-spacing: .6px;
+            white-space: nowrap;
+            color: rgba($bone, .6);
+        }
+    }
+
+    // The map draws itself in
+    .map[data-reveal="map"] {
+        .map-frame {
+            opacity: 0;
+            transition: opacity 1.6s $ease-out;
+        }
+
+        .map-park {
+            opacity: 0;
+            transform: scale(.85);
+            transform-origin: 60% 55%;
+            transition: opacity 1s .5s, transform 1.4s .5s $ease-out;
+        }
+
+        .map-routes {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 2s .9s $ease-io;
+        }
+
+        .map-connector {
+            clip-path: inset(0 0 100% 0);
+            transition: clip-path 1.6s 1.2s $ease-io;
+        }
+
+        .map-loupe {
+            opacity: 0;
+            transform: scale(.6) rotate(-20deg);
+            transition: opacity .8s 1.5s, transform 1.4s 1.5s $ease-out;
+        }
+
+        .map-pins > * {
+            opacity: 0;
+            transition: opacity .8s;
+        }
+
+        .leader {
+            clip-path: inset(0 0 0 100%);
+            transition: clip-path 1.1s 1.6s $ease-io, opacity .1s 1.6s;
+        }
+
+        &.is-in {
+
+            .map-frame,
+            .map-park,
+            .map-loupe {
+                opacity: 1;
+                transform: none;
+            }
+
+            .map-routes,
+            .map-connector,
+            .leader {
+                clip-path: inset(0 0 0 0);
+            }
+
+            .map-pins > * {
+                opacity: 1;
+                transition-delay: calc(1s + var(--i, 0) * 60ms);
+            }
+        }
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(.4);
+        opacity: .9;
+    }
+
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .location {
+        .wrapper {
+            padding: 80px 40px 60px;
+        }
+
+        .map {
+            margin: 50px -40px 0 60px;
+
+            .pin {
+                width: 18px;
+                height: 18px;
+                margin: -9px 0 0 -9px;
+            }
+
+            .place {
+                margin-left: 14px;
+                font-size: 11px;
+                letter-spacing: 1.2px;
+            }
+
+            .place-airport,
+            .place-colombo,
+            .place-kalpitiya,
+            .place-trincomalee {
+                margin-left: -14px;
+            }
+
+            .loupe-label,
+            .map-caption {
+                display: block;
+                font-weight: 600;
+                font-size: 9px;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                white-space: pre;
+                color: rgba($bone, .72);
+            }
+
+            .loupe-label-villus {
+                left: map-x(1644.8px);
+                top: map-y(3409px);
+                color: rgba($sun, .9);
+            }
+
+            .loupe-label-gate {
+                left: map-x(1640.8px);
+                top: map-y(3627px);
+                transform: translateX(-100%);
+            }
+
+            .map-caption {
+                left: map-x(1464.8px);
+                top: map-y(3678px);
+                font-size: 10px;
+                color: rgba($bone, .5);
+            }
+
+            .park-name {
+                font-size: 18px;
+            }
+
+            .tp-marker {
+                width: 40px;
+                height: 40px;
+                margin: -20px 0 0 -20px;
+            }
+
+            .dot-trincomalee,
+            .place-trincomalee {
+                display: block;
+            }
+
+            .tp-name {
+                margin-top: -29px;
+                font-size: 22px;
+            }
+
+            .tp-coords {
+                margin-top: 8px;
+                font-size: 9px;
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .location {
+        .wrapper {
+            height: get-vw(1181px);
+            padding: 0;
+        }
+
+        .content {
+            .section-no {
+                position: absolute;
+                left: get-vw(241px);
+                top: get-vw(177px);
+                margin: 0;
+            }
+
+            .common-heading {
+                position: absolute;
+                left: get-vw(234px);
+                top: get-vw(259px);
+                width: get-vw(546px);
+            }
+
+            .desc {
+                position: absolute;
+                left: get-vw(242px);
+                top: get-vw(412px);
+                width: get-vw(435px);
+                margin: 0;
+            }
+
+            .getting-here {
+                position: absolute;
+                left: get-vw(241px);
+                top: get-vw(552px);
+                margin: 0;
+            }
+
+            .common-btn {
+                position: absolute;
+                left: get-vw(241px);
+                top: get-vw(875px);
+                margin: 0;
+            }
+        }
+
+        .distances {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(584px);
+            width: get-vw(516px);
+
+            .distance {
+                height: get-vw(81px);
+                padding: 0;
+
+                .distance-value {
+                    width: get-vw(240px);
+                    font-size: get-vw(40px);
+                    line-height: get-vw(44px);
+                    letter-spacing: get-vw(-.8px);
+                }
+
+                .distance-text {
+                    font-size: get-vw(15px);
+                    line-height: get-vw(22px);
+                    letter-spacing: get-vw(-.15px);
+                    white-space: nowrap;
+                }
+
+                .note {
+                    margin-top: get-vw(4px);
+                    font-size: get-vw(11px);
+                    line-height: normal;
+                    letter-spacing: get-vw(1.76px);
+                }
+            }
+        }
+
+        .map {
+            position: absolute;
+            left: get-vw(965px);
+            top: get-vw(-7px);
+            width: get-vw(955px);
+            height: get-vw(1188px);
+            aspect-ratio: auto;
+            margin: 0;
+
+            .pin {
+                width: get-vw(20px);
+                height: get-vw(20px);
+                margin: get-vw(-10px) 0 0 get-vw(-10px);
+            }
+
+            .dot {
+                width: get-vw(4px);
+                height: get-vw(4px);
+                margin: get-vw(-2px) 0 0 get-vw(-2px);
+            }
+
+            .place {
+                margin-left: get-vw(14px);
+                font-size: get-vw(11px);
+                line-height: get-vw(13px);
+                letter-spacing: get-vw(1.54px);
+            }
+
+            .place-dim {
+                margin-left: get-vw(12px);
+                color: rgba($bone, .35);
+            }
+
+            .place-airport,
+            .place-colombo,
+            .place-kalpitiya {
+                margin-left: get-vw(-14px);
+            }
+
+            .place-trincomalee {
+                margin-left: get-vw(-10px);
+            }
+
+            .degree,
+            .map-north {
+                display: block;
+                font-size: get-vw(10px);
+                letter-spacing: get-vw(1.2px);
+            }
+
+            .north-label {
+                left: map-x(1740.8px);
+                top: map-y(4321px);
+                color: rgba($bone, .6);
+            }
+
+            .loupe-label {
+                font-size: get-vw(9px);
+                letter-spacing: get-vw(1.26px);
+            }
+
+            .map-caption {
+                font-size: get-vw(11px);
+                letter-spacing: get-vw(1.54px);
+            }
+
+            .map-scale {
+                left: map-x(1544.8px);
+                top: map-y(4315px);
+                display: flex;
+                align-items: center;
+                gap: get-vw(10px);
+
+                span {
+                    width: get-vw(112.6px);
+                    height: 1px;
+                    background: rgba($bone, .6);
+                }
+
+                p {
+                    font-weight: 600;
+                    font-size: get-vw(10px);
+                    letter-spacing: get-vw(1.4px);
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                    color: rgba($bone, .5);
+                }
+            }
+
+            .park-name {
+                font-size: get-vw(20px);
+                letter-spacing: get-vw(-.8px);
+            }
+
+            .park-meta {
+                left: map-x(1085px);
+                top: map-y(3596px);
+                display: block;
+                transform: translateX(-100%);
+                font-weight: 600;
+                font-size: get-vw(9.5px);
+                letter-spacing: get-vw(1.33px);
+                text-transform: uppercase;
+                white-space: nowrap;
+                color: rgba($sun, .85);
+            }
+
+            .tp-marker {
+                width: get-vw(44px);
+                height: get-vw(44px);
+                margin: get-vw(-22px) 0 0 get-vw(-22px);
+            }
+
+            .tp-name {
+                top: map-y(3803px);
+                margin: 0;
+                font-size: get-vw(24px);
+                letter-spacing: get-vw(-1.2px);
+            }
+
+            .tp-coords {
+                top: map-y(3845px);
+                margin: 0;
+                font-size: get-vw(9.5px);
+                letter-spacing: get-vw(1.33px);
+            }
+        }
+    }
+}

@@ -1,0 +1,111 @@
+html.is-loading,
+html.is-loading body {
+    overflow: hidden;
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    // Only runs if loader.js never starts
+    animation: loader-failsafe .6s 9s forwards;
+
+    &.is-live {
+        animation: none;
+    }
+
+    &.is-done {
+        display: none;
+    }
+
+    .loader-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+    }
+
+    .loader-ink {
+        fill: $ink;
+    }
+
+    .loader-pad {
+        opacity: 0;
+    }
+
+    .loader-enter {
+        position: absolute;
+        left: 50%;
+        top: calc(50% + 18vmin + 64px);
+        translate: -50% 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .8s $ease-out, translate .8s $ease-out, visibility .8s;
+
+        &.is-shown {
+            opacity: 1;
+            visibility: visible;
+            translate: -50% 0;
+        }
+    }
+
+    &.is-opening .loader-enter {
+        opacity: 0;
+        visibility: hidden;
+        transition-duration: .35s;
+    }
+
+    .loader-btn {
+        gap: 12px;
+        min-height: 52px;
+        padding: 0 34px;
+        border-radius: 5px;
+        font-size: 12px;
+        letter-spacing: 2.16px;
+
+        .eq i {
+            background: $ink;
+            animation: eq 1.1s ease-in-out infinite alternate;
+        }
+    }
+
+    .loader-quiet {
+        padding: 6px 4px;
+        border-bottom: 1px solid rgba($bone, .2);
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: rgba($bone, .55);
+        transition: color .4s, border-color .4s;
+
+        &:hover,
+        &:focus-visible {
+            color: $bone;
+            border-color: rgba($bone, .6);
+        }
+    }
+}
+
+// Short landscape screens: keep the buttons on screen
+@media (max-height: 480px) {
+    .loader .loader-enter {
+        top: auto;
+        bottom: 14px;
+        gap: 8px;
+    }
+}
+
+@keyframes loader-failsafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

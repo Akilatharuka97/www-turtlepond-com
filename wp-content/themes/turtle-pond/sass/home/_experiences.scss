@@ -1,0 +1,491 @@
+.experiences {
+    background: $white;
+    color: $ink;
+
+    .wrapper {
+        position: relative;
+        padding: 70px 20px;
+        overflow: hidden;
+
+        // Warm glows behind the section
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            width: 900px;
+            height: 900px;
+            background: url("../images/ellipse-2.svg") center / 100% 100% no-repeat;
+            pointer-events: none;
+        }
+
+        &::before {
+            right: -520px;
+            top: -380px;
+        }
+
+        &::after {
+            background-image: url("../images/ellipse-3.svg");
+            left: -520px;
+            bottom: -380px;
+        }
+
+        > * {
+            z-index: 1;
+        }
+    }
+
+    .palm-box {
+        position: absolute;
+        right: -150px;
+        top: -70px;
+        width: 330px;
+        pointer-events: none;
+
+        .palm {
+            width: 100%;
+            height: auto;
+            transform-origin: 94% 98%;
+        }
+    }
+
+    .content {
+        position: relative;
+
+        .section-no {
+            margin-bottom: 18px;
+        }
+
+        .common-heading {
+            color: $ink;
+        }
+
+        .desc {
+            margin-top: 20px;
+            color: rgba(#0f1d16, .75);
+        }
+
+        .common-btn {
+            margin-top: 10px;
+            font-weight: 800;
+            color: $ink;
+        }
+    }
+
+    .slider-wrap {
+        position: relative;
+        margin-top: 30px;
+    }
+
+    .experience-slider {
+
+        // The next card peeks in from the edge of the screen
+        .owl-stage-outer {
+            overflow: visible;
+        }
+
+        .owl-stage {
+            display: flex;
+        }
+
+        .item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .image {
+            position: relative;
+            height: 250px;
+            border-radius: 5px;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .number {
+                position: absolute;
+                right: 18px;
+                top: 18px;
+                font-weight: 500;
+                font-size: 12px;
+                letter-spacing: 1.92px;
+                color: $white;
+            }
+        }
+
+        .photo-flip img {
+            transform: scaleX(-1);
+        }
+
+        .card {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - 28px);
+            margin-top: -60px;
+            padding: 22px 20px 18px;
+            border: 1px solid rgba($sage, .3);
+            border-radius: 5px;
+            background: $white;
+
+            .tag {
+                font-weight: 600;
+                font-size: 10px;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+                color: #8a6a12;
+            }
+
+            .title {
+                margin: 14px 0 12px;
+                font-family: $playfair;
+                font-size: 26px;
+                line-height: 25px;
+                letter-spacing: -1.6px;
+                text-transform: uppercase;
+                color: #343434;
+            }
+
+            .card-desc {
+                margin-bottom: 18px;
+                font-size: 15px;
+                line-height: 23px;
+                letter-spacing: -.3px;
+                color: rgba($ink, .75);
+            }
+
+            .meta {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: auto;
+                padding-top: 12px;
+                border-top: 1px solid rgba($ink, .15);
+
+                p {
+                    font-weight: 500;
+                    font-size: 12px;
+                    letter-spacing: -.39px;
+                    color: rgba($ink, .65);
+                }
+
+                a {
+                    padding: 8px 0;
+                    font-weight: 700;
+                    font-size: 11px;
+                    letter-spacing: 1.5px;
+                    text-transform: uppercase;
+                    color: $ink;
+                }
+            }
+        }
+    }
+
+    .progress {
+        position: relative;
+        height: 2px;
+        margin-top: 32px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: .5px;
+            width: 100%;
+            height: 1px;
+            background: rgba($ink, .1);
+        }
+
+        span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 25%;
+            height: 2px;
+            background: $sun;
+            transition: width 1.1s $ease-out;
+        }
+    }
+
+    .slider-nav {
+        position: relative;
+        margin-top: 22px;
+
+        .slider-count {
+            margin-right: auto;
+        }
+
+        .prev {
+            border: 1px solid rgba($ink, .28);
+
+            &[disabled] {
+                border-color: rgba($ink, .16);
+
+                img {
+                    opacity: .42;
+                }
+            }
+        }
+
+        .next {
+            background: $ink;
+            border: 1px solid $sage;
+
+            &[disabled] {
+                opacity: .35;
+            }
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .experiences {
+        .wrapper {
+            padding: 90px 40px;
+        }
+
+        .palm-box {
+            right: -200px;
+            top: -120px;
+            width: 520px;
+        }
+
+        .content {
+            max-width: 500px;
+        }
+
+        .experience-slider {
+            .image {
+                height: 280px;
+            }
+
+            .item {
+                position: relative;
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .experiences {
+        .wrapper {
+            height: get-vw(1137px);
+            padding: 0;
+
+            &::before,
+            &::after {
+                width: get-vw(1906px);
+                height: get-vw(1906px);
+            }
+
+            &::before {
+                left: get-vw(969px);
+                right: auto;
+                top: get-vw(-789px);
+            }
+
+            &::after {
+                left: get-vw(-825px);
+                top: get-vw(-46px);
+                bottom: auto;
+            }
+        }
+
+        .palm-box {
+            left: get-vw(841px);
+            right: auto;
+            top: get-vw(-422px);
+            width: get-vw(1458px);
+            height: get-vw(1458px);
+
+            .palm {
+                height: 100%;
+                max-width: none;
+                will-change: transform;
+            }
+        }
+
+        .content {
+            position: static;
+            max-width: none;
+
+            > * {
+                position: absolute;
+                z-index: 1;
+            }
+
+            .section-no {
+                left: get-vw(241px);
+                top: get-vw(98px);
+                margin: 0;
+            }
+
+            .common-heading {
+                left: get-vw(236px);
+                top: get-vw(153px);
+                width: get-vw(689px);
+            }
+
+            .desc {
+                left: get-vw(1214px);
+                top: get-vw(154px);
+                width: get-vw(440px);
+                margin: 0;
+                letter-spacing: get-vw(-.45px);
+            }
+
+            .common-btn {
+                left: get-vw(1214px);
+                top: get-vw(287.5px);
+                margin: 0;
+            }
+        }
+
+        // Two cards of 690 with a 51 gap. The gap is the item's own padding,
+        // so it scales in vw instead of using Owl's px margin.
+        .slider-wrap {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(350px);
+            width: get-vw(1482px);
+            margin: 0;
+            clip-path: inset(get-vw(-24px) get-vw(48px) get-vw(-96px) get-vw(-48px));
+        }
+
+        .experience-slider {
+            .item {
+                display: block;
+                width: get-vw(690px);
+                height: get-vw(579px);
+            }
+
+            .image {
+                height: get-vw(440px);
+                border: 1px solid rgba($sage, .2);
+                border-radius: get-vw(5px);
+
+                .number {
+                    left: get-vw(647px);
+                    right: auto;
+                    top: get-vw(27px);
+                    font-size: get-vw(12px);
+                    letter-spacing: get-vw(1.92px);
+                }
+            }
+
+            .photo-full {
+                img {
+                    object-fit: fill;
+                }
+
+                .number {
+                    display: none;
+                }
+            }
+
+            .card {
+                position: absolute;
+                left: 0;
+                top: get-vw(299px);
+                display: block;
+                width: get-vw(485px);
+                height: get-vw(280px);
+                margin: 0;
+                padding: 0;
+                border-radius: get-vw(5px);
+                transition: transform .6s $ease-out, box-shadow .6s;
+
+                > * {
+                    position: absolute;
+                }
+
+                .tag {
+                    left: get-vw(39px);
+                    top: get-vw(28px);
+                    font-size: get-vw(10px);
+                    letter-spacing: get-vw(1.6px);
+                }
+
+                .title {
+                    left: get-vw(38px);
+                    top: get-vw(64px);
+                    width: get-vw(263px);
+                    margin: 0;
+                    font-size: get-vw(30px);
+                    line-height: get-vw(26px);
+                    letter-spacing: get-vw(-2.1px);
+                }
+
+                .card-desc {
+                    left: get-vw(41px);
+                    top: get-vw(137px);
+                    width: get-vw(368px);
+                    margin: 0;
+                    font-size: get-vw(15px);
+                    line-height: get-vw(24px);
+                    letter-spacing: get-vw(-.45px);
+                }
+
+                .meta {
+                    left: get-vw(41px);
+                    top: get-vw(208px);
+                    width: get-vw(405px);
+                    height: get-vw(33px);
+                    margin: 0;
+                    padding-top: get-vw(16px);
+
+                    p {
+                        font-size: get-vw(13px);
+                        letter-spacing: get-vw(-.39px);
+                        white-space: pre;
+                    }
+
+                    a {
+                        padding: 0;
+                        font-size: get-vw(11px);
+                        letter-spacing: get-vw(1.98px);
+                    }
+                }
+            }
+
+            .item:hover .card {
+                transform: translateY(get-vw(-8px));
+                box-shadow: 0 get-vw(24px) get-vw(48px) rgba($ink, .12);
+            }
+        }
+
+        .progress {
+            position: absolute;
+            left: get-vw(241px);
+            top: get-vw(989px);
+            width: get-vw(1194px);
+            margin: 0;
+        }
+
+        .slider-nav {
+            position: absolute;
+            left: get-vw(1487px);
+            top: get-vw(961px);
+            gap: get-vw(7px);
+            margin: 0;
+
+            .slider-count {
+                width: get-vw(63px);
+                margin: 0;
+            }
+
+            .round-btn {
+                width: get-vw(56px);
+                height: get-vw(56px);
+            }
+        }
+    }
+}

@@ -1,0 +1,288 @@
+.journal {
+    background: $ink;
+
+    .wrapper {
+        position: relative;
+        padding: 70px 20px;
+        overflow: hidden;
+    }
+
+    .content {
+        .section-no {
+            margin-bottom: 18px;
+            color: rgba($cream, .7);
+        }
+
+        .desc {
+            margin-top: 20px;
+        }
+
+        .common-btn {
+            margin: 10px 0 30px;
+            font-weight: 800;
+            color: $cream;
+        }
+    }
+
+    // Owl slider below 1200px: the next story peeks in from the edge
+    .journal-slider {
+        .owl-stage-outer {
+            overflow: visible;
+        }
+    }
+
+    .story {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 430px;
+        padding: 26px 24px;
+        border: 1px solid rgba($cream, .1);
+        border-radius: 5px;
+        background: #2a3b30;
+        overflow: hidden;
+
+        .story-media,
+        .story-shade {
+            position: absolute;
+            inset: -1px;
+        }
+
+        .story-media {
+
+            img,
+            video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: filter .8s $ease-out;
+            }
+        }
+
+        .story-shade {
+            background: linear-gradient(180deg, rgba(10, 20, 15, .25) 0%, rgba(10, 20, 15, 0) 35%, rgba(10, 20, 15, .55) 65%, rgba(10, 20, 15, .92) 100%);
+        }
+
+        .story-tag {
+            position: relative;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: $cream;
+        }
+
+        .story-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform .7s $ease-out;
+        }
+
+        .story-date {
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 1.54px;
+            text-transform: uppercase;
+            color: rgba($cream, .8);
+        }
+
+        .story-title {
+            font-family: $playfair;
+            font-size: 28px;
+            line-height: 29px;
+            letter-spacing: -1.12px;
+            text-transform: uppercase;
+            color: $cream;
+        }
+
+        .story-desc {
+            font-size: 14px;
+            line-height: 22px;
+            letter-spacing: -.15px;
+            color: rgba($cream, .75);
+        }
+
+        .story-more {
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: 1.76px;
+            text-transform: uppercase;
+            color: $cream;
+        }
+    }
+
+    .dash-line {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .journal {
+        .wrapper {
+            padding: 90px 40px;
+        }
+
+        .content {
+            max-width: 500px;
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .journal {
+        .wrapper {
+            height: get-vw(1366px);
+            padding: 0;
+        }
+
+        .content {
+            max-width: none;
+
+            > * {
+                position: absolute;
+            }
+
+            .section-no {
+                left: get-vw(241px);
+                top: get-vw(99px);
+                margin: 0;
+            }
+
+            .common-heading {
+                left: get-vw(235px);
+                top: get-vw(181px);
+                width: get-vw(536px);
+                letter-spacing: get-vw(-4.9px);
+            }
+
+            .desc {
+                left: get-vw(1318px);
+                top: get-vw(182px);
+                width: get-vw(358px);
+                margin: 0;
+                line-height: get-vw(24px);
+            }
+
+            .common-btn {
+                left: get-vw(1319px);
+                top: get-vw(289px);
+                margin: 0;
+            }
+        }
+
+        .story {
+            position: absolute;
+            padding: get-vw(40px);
+            border-radius: get-vw(5px);
+
+            .story-tag {
+                font-size: get-vw(12px);
+                letter-spacing: get-vw(2.4px);
+            }
+
+            .story-content {
+                gap: get-vw(16px);
+            }
+
+            .story-date {
+                font-size: get-vw(11px);
+                letter-spacing: get-vw(1.54px);
+            }
+
+            .story-title {
+                font-size: get-vw(32px);
+                line-height: get-vw(32px);
+                letter-spacing: get-vw(-1.28px);
+            }
+
+            .story-desc {
+                font-size: get-vw(15px);
+                line-height: get-vw(24px);
+                letter-spacing: get-vw(-.15px);
+            }
+
+            .story-more {
+                padding-top: get-vw(8px);
+                font-size: get-vw(11px);
+                letter-spacing: get-vw(1.76px);
+            }
+
+            &:hover {
+                .story-content {
+                    transform: translateY(get-vw(-6px));
+                }
+
+                .story-media {
+
+                    img,
+                    video {
+                        filter: brightness(1.1);
+                    }
+                }
+            }
+        }
+
+        .story-large {
+            left: get-vw(243px);
+            top: get-vw(355px);
+            width: get-vw(870px);
+            height: get-vw(600px);
+            padding: get-vw(56px) get-vw(234px) get-vw(56px) get-vw(56px);
+        }
+
+        .story-top {
+            left: get-vw(1137px);
+            top: get-vw(355px);
+            width: get-vw(540px);
+            height: get-vw(420px);
+        }
+
+        .story-tall {
+            left: get-vw(1137px);
+            top: get-vw(799px);
+            width: get-vw(540px);
+            height: get-vw(556px);
+
+            .story-media img {
+                object-fit: fill;
+            }
+        }
+
+        .story-small {
+            top: get-vw(979px);
+            width: get-vw(423px);
+            height: get-vw(376px);
+            padding: get-vw(32px);
+
+            .story-title {
+                font-size: get-vw(28px);
+                line-height: get-vw(28px);
+                letter-spacing: get-vw(-1.12px);
+            }
+        }
+
+        .story-small-left {
+            left: get-vw(243px);
+        }
+
+        .story-small-right {
+            left: get-vw(687px);
+        }
+
+        .dash-line {
+            position: absolute;
+            left: get-vw(1319px);
+            top: 0;
+            display: block;
+            width: 1px;
+            height: 100%;
+            background: rgba($cream, .07);
+            pointer-events: none;
+        }
+    }
+}

@@ -1,0 +1,424 @@
+.welcome {
+    .wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 70px 20px 60px;
+    }
+
+    .section-no {
+        margin-bottom: 18px;
+        color: rgba($cream, .8);
+    }
+
+    .common-heading {
+        order: 1;
+        position: relative;
+        z-index: 1;
+        color: $white;
+        font-size: clamp(52px, 16vw, 90px);
+        line-height: .84;
+        letter-spacing: -.075em;
+    }
+
+    // Turtle on its lotus leaf
+    .lotus {
+        position: absolute;
+        right: -50px;
+        top: 150px;
+        width: 260px;
+        height: 173px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: rotate(25.29deg);
+        }
+    }
+
+    .turtle {
+        order: 2;
+        position: relative;
+        width: 230px;
+        height: 307px;
+        margin: -30px auto 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: rotate(161.01deg) scaleY(-1);
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .4));
+        }
+    }
+
+    .lotus-inner,
+    .turtle-inner {
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+    }
+
+    .fig-tag {
+        order: 3;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 6px 0 36px;
+        font-size: 11px;
+        letter-spacing: 1.76px;
+        text-transform: uppercase;
+
+        span:first-child {
+            font-weight: 500;
+            color: $sun;
+        }
+
+        span:last-child {
+            font-weight: 600;
+            color: rgba($bone, .85);
+        }
+    }
+
+    .intro {
+        order: 4;
+        position: relative;
+
+        .intro-title {
+            margin-bottom: 14px;
+            font-weight: 600;
+            line-height: 18px;
+            color: $sage;
+        }
+
+        .common-btn {
+            margin-top: 12px;
+            font-weight: 600;
+            color: $cream;
+        }
+    }
+
+    .band {
+        order: 5;
+        position: relative;
+        margin: 36px -20px 0 0;
+        border-radius: 5px 0 0 5px;
+        overflow: hidden;
+
+        .band-image img {
+            width: 100%;
+            height: auto;
+            // The photo is saved squashed: this ratio puts it right
+            aspect-ratio: 717 / 400;
+            object-fit: fill;
+        }
+
+        .band-stats {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 24px 20px;
+            background: $sun;
+        }
+
+        .stats {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .stat-value {
+            font-family: $vidaloka;
+            font-size: 54px;
+            line-height: 54px;
+            letter-spacing: -2px;
+            font-variant-numeric: tabular-nums;
+            color: $ink;
+        }
+
+        .stat-label {
+            margin-top: 4px;
+            max-width: 190px;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 18px;
+            letter-spacing: -.4px;
+            color: rgba($ink, .75);
+        }
+
+        .stats-photo {
+            flex: none;
+            width: 38%;
+            max-width: 240px;
+            border-radius: 5px;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 240 / 340;
+                object-fit: cover;
+            }
+        }
+
+        .stats-line {
+            display: none;
+        }
+    }
+
+    .long-line {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .welcome {
+        .wrapper {
+            padding: 90px 40px 80px;
+        }
+
+        .turtle {
+            width: 330px;
+            height: 440px;
+        }
+
+        .lotus {
+            right: 40px;
+            width: 420px;
+            height: 280px;
+        }
+
+        .intro {
+            max-width: 560px;
+        }
+
+        .band {
+            display: flex;
+            margin-right: -40px;
+
+            .band-image {
+                position: relative;
+                width: 42%;
+                overflow: hidden;
+
+                img {
+                    position: absolute;
+                    left: 50%;
+                    top: 0;
+                    width: auto;
+                    max-width: none;
+                    height: 100%;
+                    transform: translateX(-50%);
+                }
+            }
+
+            .band-stats {
+                width: 58%;
+                padding: 30px 40px 30px 30px;
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .welcome {
+        .wrapper {
+            display: block;
+            height: get-vw(970px);
+            padding: 0;
+        }
+
+        .section-no {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(151px);
+            margin: 0;
+        }
+
+        .intro {
+            position: absolute;
+            left: get-vw(1213px);
+            top: get-vw(151px);
+            width: get-vw(421px);
+            max-width: none;
+
+            .intro-title {
+                margin: 0;
+                line-height: get-vw(15px);
+            }
+
+            .desc {
+                margin-top: get-vw(38px);
+            }
+
+            .common-btn {
+                position: absolute;
+                left: get-vw(1px);
+                top: get-vw(196px);
+                margin: 0;
+            }
+        }
+
+        .band {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(480px);
+            display: block;
+            width: get-vw(1677px);
+            height: get-vw(400px);
+            margin: 0;
+            border-radius: get-vw(5px) 0 0 get-vw(5px);
+
+            .band-image {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: get-vw(717px);
+                height: 100%;
+
+                img {
+                    left: 0;
+                    width: 100%;
+                    transform: none;
+                }
+            }
+
+            .band-stats {
+                position: absolute;
+                left: get-vw(717px);
+                top: 0;
+                display: block;
+                width: get-vw(960px);
+                height: 100%;
+                padding: 0;
+                border: 1px solid rgba($sage, .5);
+            }
+
+            .stats {
+                position: absolute;
+                right: get-vw(519px);
+                top: get-vw(76px);
+                align-items: flex-end;
+                gap: get-vw(44px);
+                text-align: right;
+            }
+
+            .stat-value {
+                font-size: get-vw(84px);
+                line-height: get-vw(80px);
+                letter-spacing: get-vw(-3.36px);
+            }
+
+            .stat-label {
+                max-width: none;
+                margin-top: get-vw(6px);
+                font-size: get-vw(16px);
+                line-height: normal;
+                letter-spacing: get-vw(-.64px);
+                white-space: nowrap;
+            }
+
+            .stat:first-child .stat-label {
+                width: get-vw(213px);
+                font-size: get-vw(15px);
+                letter-spacing: get-vw(-.6px);
+                white-space: normal;
+            }
+
+            .stats-photo {
+                position: absolute;
+                left: get-vw(478px);
+                top: get-vw(30px);
+                width: get-vw(240px);
+                max-width: none;
+                height: get-vw(340px);
+                border-radius: get-vw(5px);
+            }
+
+            .stats-line {
+                position: absolute;
+                left: get-vw(25px);
+                top: get-vw(219.5px);
+                display: block;
+                width: get-vw(414px);
+                height: 1px;
+                transform: rotate(180deg);
+            }
+        }
+
+        .lotus {
+            left: get-vw(577px);
+            right: auto;
+            top: get-vw(236px);
+            width: get-vw(479px);
+            height: get-vw(319px);
+        }
+
+        .fig-tag {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(910px);
+            gap: get-vw(12px);
+            margin: 0;
+            font-size: get-vw(11px);
+            letter-spacing: get-vw(1.76px);
+            white-space: nowrap;
+        }
+
+        .common-heading {
+            position: absolute;
+            z-index: auto;
+            left: get-vw(591px);
+            top: get-vw(143px);
+            width: get-vw(522px);
+            font-size: get-vw(90px);
+            line-height: get-vw(74px);
+            letter-spacing: get-vw(-7.2px);
+        }
+
+        .turtle {
+            position: absolute;
+            left: get-vw(535.7px);
+            top: get-vw(152px);
+            width: get-vw(562px);
+            height: get-vw(749.5px);
+            margin: 0;
+            // Lets the links beside the turtle stay clickable
+            pointer-events: none;
+
+            img {
+                filter: none;
+            }
+
+            .turtle-inner {
+                filter: drop-shadow(0 get-vw(20px) get-vw(35px) rgba(0, 0, 0, .4));
+            }
+        }
+
+        // Grid lines that also run through the banner above
+        .long-line {
+            position: absolute;
+            top: get-vw(-1080px);
+            display: block;
+            width: 1px;
+            pointer-events: none;
+        }
+
+        .long-line-left {
+            left: get-vw(600px);
+            height: get-vw(1945px);
+            background: rgba($bone, .08);
+        }
+
+        .long-line-right {
+            left: get-vw(1677px);
+            height: get-vw(1960px);
+            background: rgba($bone, .16);
+        }
+    }
+}

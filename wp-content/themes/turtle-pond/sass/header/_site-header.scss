@@ -1,0 +1,314 @@
+.site-header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    transform: translateY(var(--hy, 0px));
+    transition: transform .7s $ease-out;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba($forest, .92), rgba($forest, .78));
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transition: opacity .6s $ease-out;
+        pointer-events: none;
+    }
+
+    &.is-solid::before {
+        opacity: 1;
+    }
+
+    .wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .logo {
+        transition: opacity .4s;
+
+        img {
+            width: 109px;
+            height: 50px;
+            object-fit: cover;
+        }
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+
+        .call,
+        .enquire {
+            display: none;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 44px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .78px;
+            text-transform: uppercase;
+            color: rgba($bone, .92);
+
+            img {
+                transition: transform .5s $ease-out;
+            }
+        }
+    }
+}
+
+.admin-bar .site-header {
+    top: 46px;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4vh;
+    padding: 80px 20px 30px;
+    background: rgba($forest, .96);
+    clip-path: circle(0% at 92% 6%);
+    transition: clip-path .9s $ease-io;
+    pointer-events: none;
+    overflow-y: auto;
+
+    .menu-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .6vh;
+
+        a {
+            font-family: $playfair;
+            font-size: clamp(26px, min(5.2vh, 10.5vw), 64px);
+            line-height: 1.1;
+            letter-spacing: -.06em;
+            text-transform: uppercase;
+            color: $cream;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .6s, transform .8s $ease-out, color .3s;
+
+            &:hover {
+                color: $sun;
+            }
+        }
+    }
+
+    .menu-call {
+        padding: 12px;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: .78px;
+        text-transform: uppercase;
+        color: $sun;
+    }
+
+    &.is-open {
+        clip-path: circle(150% at 92% 6%);
+        pointer-events: auto;
+
+        .menu-links a {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .site-header {
+        .wrapper {
+            height: 88px;
+            padding: 0 40px;
+        }
+
+        .logo img {
+            width: 131px;
+            height: 60px;
+        }
+
+        .actions {
+            gap: 28px;
+
+            .enquire {
+                display: block;
+                padding: 14px 0;
+                font-weight: 700;
+                font-size: 13px;
+                letter-spacing: .78px;
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    .admin-bar .site-header {
+        top: 32px;
+    }
+}
+
+@media (min-width: 992px) {}
+
+@media (min-width: 1200px) {
+    .site-header {
+        &::before {
+            bottom: get-vw(12px);
+        }
+
+        .wrapper {
+            display: block;
+            height: get-vw(132px);
+            padding: 0;
+        }
+
+        .main-nav {
+            position: absolute;
+            left: get-vw(243px);
+            top: get-vw(58px);
+            display: block;
+            height: get-vw(17px);
+
+            .nav-link {
+                position: absolute;
+                top: 0;
+                font-size: get-vw(14px);
+                line-height: get-vw(17px);
+                letter-spacing: get-vw(-.42px);
+                color: rgba($bone, .92);
+                opacity: .5;
+                white-space: nowrap;
+                transition: opacity .4s;
+
+                &:nth-child(2) {
+                    left: get-vw(64px);
+                }
+
+                &:nth-child(3) {
+                    left: get-vw(162px);
+                }
+
+                &:nth-child(4) {
+                    left: get-vw(290px);
+                }
+
+                &.is-active {
+                    font-weight: 700;
+                    opacity: 1;
+                }
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+
+        .logo {
+            position: absolute;
+            left: get-vw(877px);
+            top: get-vw(29px);
+
+            img {
+                width: get-vw(166px);
+                height: get-vw(76px);
+            }
+
+            &:hover {
+                opacity: .85;
+            }
+        }
+
+        .actions {
+            position: absolute;
+            left: get-vw(1295px);
+            top: get-vw(58px);
+            display: block;
+            width: get-vw(382px);
+            height: get-vw(16px);
+
+            .call,
+            .enquire,
+            .menu-btn {
+                position: absolute;
+                top: 0;
+                display: block;
+                min-height: 0;
+                padding: 0;
+                font-size: get-vw(13px);
+                line-height: get-vw(16px);
+                letter-spacing: get-vw(.78px);
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+
+            .call {
+                left: 0;
+                font-weight: 500;
+                color: rgba($bone, .9);
+
+                span {
+                    letter-spacing: get-vw(-.64px);
+                    text-transform: none;
+                }
+            }
+
+            .enquire,
+            .menu-btn {
+                color: rgba($bone, .92);
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: get-vw(-20px);
+                    top: get-vw(3px);
+                    width: 1px;
+                    height: get-vw(10px);
+                    background: rgba($white, .3);
+                }
+            }
+
+            .enquire {
+                left: get-vw(196px);
+            }
+
+            .menu-btn {
+                left: get-vw(298px);
+                display: flex;
+                gap: get-vw(14px);
+
+                img {
+                    width: get-vw(28px);
+                    height: get-vw(10px);
+                }
+
+                &:hover img {
+                    transform: scaleX(.8);
+                    transform-origin: right;
+                }
+            }
+        }
+    }
+
+    .menu-overlay .menu-call {
+        display: none;
+    }
+}
