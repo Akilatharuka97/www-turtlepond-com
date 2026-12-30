@@ -20,17 +20,22 @@
         }
     }
 
-    // Hoppers and the plate over the yellow disc
+    // A row of plates coming out from behind the yellow disc:
+    // disc (23%), waiting plate (45%), front plate (67%)
     .visual {
         position: relative;
         width: 100%;
         max-width: 460px;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 10 / 7;
         margin: 40px auto 20px;
+        touch-action: pan-y;
 
         .orbit {
             position: absolute;
-            inset: 0;
+            left: -18%;
+            top: -8.5%;
+            width: 82%;
+            aspect-ratio: 1 / 1;
 
             img {
                 width: 100%;
@@ -41,32 +46,20 @@
 
         .disc {
             position: absolute;
-            left: 2%;
-            top: 26%;
-            width: 60%;
-            height: 60%;
-        }
-
-        .hoppers {
-            position: absolute;
-            left: 14%;
-            top: 0;
-            width: 48%;
-            height: 48%;
-            border-radius: 50%;
-
-            img {
-                width: 100%;
-                height: 100%;
-            }
+            left: -10%;
+            top: 2.9%;
+            width: 66%;
+            aspect-ratio: 1 / 1;
         }
 
         .palm-clip {
             position: absolute;
             right: -110px;
-            bottom: -120px;
+            bottom: -95px;
             width: 420px;
             pointer-events: none;
+            // Fades out the frond's cut edge above the opening hours
+            mask-image: linear-gradient(#000 70%, transparent 96%);
         }
 
         .palm {
@@ -75,27 +68,22 @@
             transform-origin: 94% 98%;
         }
 
-        .plate-box {
+        // One slide wide: each step moves a plate to the next place
+        .plates {
             position: absolute;
-            left: 28%;
-            top: 26%;
-            width: 72%;
-            aspect-ratio: 549 / 559;
-            // Stops the slider inside from widening the box
-            min-width: 0;
-            min-height: 0;
+            left: 56%;
+            top: 2.9%;
+            width: 22%;
+            height: 94.2%;
         }
 
-        .plate-reveal {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 18px rgba(0, 0, 0, .5));
+        .plates-front {
+            z-index: 3;
+            pointer-events: none;
         }
 
-        .plate {
-            width: 100%;
+        .plates-reveal {
             height: 100%;
-            transform-origin: 50.02% 50.34%;
         }
     }
 
@@ -104,30 +92,71 @@
         &,
         .owl-stage-outer,
         .owl-stage,
-        .owl-item,
-        .item {
+        .owl-item {
             height: 100%;
         }
 
-        // The plate turns, so its corners need to stay visible
         .owl-stage-outer {
-            border-radius: 50%;
+            overflow: visible;
         }
 
-        .plate-spin {
-            position: relative;
+        .owl-item {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .7s $ease-out, visibility .7s;
+        }
+
+        &.is-jumping .owl-item {
+            transition: none;
+        }
+
+        .dish {
+            position: absolute;
+            left: 50%;
+            top: 0;
             height: 100%;
-            transform-origin: 50.02% 50.34%;
-            animation: spin 48s linear infinite;
+            aspect-ratio: 1 / 1;
+            transform: translateX(-50%) rotate(var(--tilt, 0deg));
+            border-radius: 50%;
 
             img {
-                position: absolute;
-                left: 4.54%;
-                top: 0;
-                width: 90.92%;
-                height: 119.14%;
-                max-width: none;
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
             }
+
+            &.is-spinning img {
+                animation: spin 48s linear infinite;
+            }
+        }
+    }
+
+    .plates-front {
+        .is-front {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .dish {
+            box-shadow: 0 0 36px rgba(0, 0, 0, .5);
+        }
+    }
+
+    .plates-behind {
+
+        .is-front,
+        .is-waiting {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .is-waiting {
+            cursor: pointer;
+        }
+
+        .dish img {
+            filter: brightness(var(--dim, .5));
         }
     }
 
@@ -266,7 +295,6 @@
             margin: 0;
 
             .orbit {
-                inset: auto;
                 left: get-vw(620px);
                 top: get-vw(96px);
                 width: get-vw(600px);
@@ -275,13 +303,6 @@
 
             .disc {
                 left: get-vw(680px);
-                top: get-vw(156px);
-                width: get-vw(480px);
-                height: get-vw(480px);
-            }
-
-            .hoppers {
-                left: get-vw(938px);
                 top: get-vw(156px);
                 width: get-vw(480px);
                 height: get-vw(480px);
@@ -296,6 +317,7 @@
                 width: 100%;
                 height: get-vw(1581px);
                 overflow: hidden;
+                mask-image: none;
 
                 .palm-box {
                     position: absolute;
@@ -311,22 +333,16 @@
                 }
             }
 
-            .plate-box {
-                left: get-vw(1164px);
-                top: get-vw(114px);
-                z-index: 3;
-                width: get-vw(549px);
-                height: get-vw(559px);
-                aspect-ratio: auto;
+            .plates {
+                left: get-vw(1308px);
+                top: get-vw(156px);
+                width: get-vw(260px);
+                height: get-vw(480px);
             }
+        }
 
-            .plate-reveal {
-                filter: drop-shadow(0 0 get-vw(25px) rgba(0, 0, 0, .5));
-
-                &:hover .plate-spin {
-                    animation-duration: 16s;
-                }
-            }
+        .plates-front .dish {
+            box-shadow: 0 0 get-vw(50px) rgba(0, 0, 0, .5);
         }
 
         .meals {

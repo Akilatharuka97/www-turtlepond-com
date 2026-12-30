@@ -79,17 +79,36 @@ jQuery(function ($) {
         $next.on("click", () => $experience.trigger("next.owl.carousel"));
     }
 
-    // Dining: the plate turns a quarter while the dish changes
-    const $dining = $("#diningSlider");
-    const plate = byId("plate");
-    let plateTurn = 0;
+    // Dining: the waiting plate comes to the front and a new one appears behind it.
+    // Two identical sliders move together: a dimmed one behind the palm, a bright one in front.
+    const $dining = $(".dining-slider");
     if ($dining.length) {
-        const total = $dining.children().length;
+        const total = $dining.first().children().length;
 
-        $dining.on("changed.owl.carousel", function (e) {
-            if (!e.namespace || !e.relatedTarget) return;
-            const index = e.relatedTarget.relative(e.item.index);
-            if (index >= 0) $("#diningCount").text(pad((index % total) + 1) + " / " + pad(total));
+        const mark = ($slider, index) => {
+            $slider.data("index", index).find(".owl-item")
+                .removeClass("is-front is-waiting")
+                .eq(index).addClass("is-front")
+                .prev().addClass("is-waiting");
+        };
+
+        $dining.each(function () {
+            const $slider = $(this);
+            $slider.on("initialized.owl.carousel changed.owl.carousel", function (e) {
+                if (!e.namespace || e.item.index === null) return;
+                mark($slider, e.item.index);
+                // the slides are in reverse order
+                $("#diningCount").text(pad(total - e.relatedTarget.relative(e.item.index)) + " / " + pad(total));
+            });
+            // At the end of the loop Owl jumps to a copy of the same slide: follow it without a fade
+            $slider.on("change.owl.carousel", function (e) {
+                if (!e.namespace || e.property.name !== "position") return;
+                if (e.item.index === null || e.item.index === $slider.data("index")) return;
+                $slider.addClass("is-jumping");
+                mark($slider, e.item.index);
+                void this.offsetWidth;
+                $slider.removeClass("is-jumping");
+            });
         });
 
         $dining.owlCarousel({
@@ -97,18 +116,36 @@ jQuery(function ($) {
             nav: false,
             dots: false,
             items: 1,
+            startPosition: total - 1,
+            smartSpeed: reduceMotion ? 0 : 900,
+            // swiping is handled below, so both sliders stay together
             mouseDrag: false,
             touchDrag: false,
             pullDrag: false,
-            animateOut: "fadeOut",
         });
 
-        const turn = (direction) => {
-            plateTurn += direction * 90;
-            $dining.trigger(direction > 0 ? "next.owl.carousel" : "prev.owl.carousel");
-        };
+        const turn = (direction) => $dining.trigger(direction > 0 ? "prev.owl.carousel" : "next.owl.carousel");
         $("#diningPrev").on("click", () => turn(-1));
         $("#diningNext").on("click", () => turn(1));
+        $(".plates-behind").on("click", ".is-waiting", () => turn(1));
+
+        let touch = null;
+        $(".dining .visual").on("touchstart", (e) => {
+            const t = e.originalEvent.touches[0];
+            touch = { x: t.clientX, y: t.clientY };
+        }).on("touchend", (e) => {
+            if (!touch) return;
+            const t = e.originalEvent.changedTouches[0];
+            const dx = t.clientX - touch.x;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - touch.y)) turn(dx > 0 ? 1 : -1);
+            touch = null;
+        });
+
+        // The plates turn faster under the cursor, both copies at the same rate
+        const spinRate = (rate) => $dining.find(".is-spinning img").each(function () {
+            this.getAnimations().forEach((a) => a.updatePlaybackRate(rate));
+        });
+        $(".plates-front").on("mouseenter", ".is-front", () => spinRate(3)).on("mouseleave", ".is-front", () => spinRate(1));
     }
 
     // Journal: a slider below 1200px, a grid above
@@ -553,19 +590,19 @@ jQuery(function ($) {
     all('[data-float="leaf"]').forEach((el) => addLeaf(el, "footer", 2));
     addTurtle(document.querySelector('[data-float="turtle"]'), "footer");
 
-    if (plate) {
+    // The plates tilt a little toward the cursor
+    const plates = document.querySelector(".plates-front");
+    if (plates) {
         const spring = new Spring(0.06, 0.85);
         let c = { x: 0, y: 0 };
         motion.push({
-            measure() { c = centerOf(plate); },
+            measure() { c = centerOf(plates); },
             update(t, f) {
-                spring.t = plateTurn;
-                const tilt = inZone("dining") ? clamp(((mouse.x - c.x) / unit) * 0.004, -3, 3) : 0;
-                plate.style.transform = `rotate(${(spring.step(f) + tilt).toFixed(2)}deg)`;
+                spring.t = inZone("dining") ? clamp(((mouse.x - c.x) / unit) * 0.004, -3, 3) : 0;
+                const tilt = spring.step(f).toFixed(2) + "deg";
+                $dining.each((i, el) => el.style.setProperty("--tilt", tilt));
             },
         });
-        // With reduced motion there is no loop: turn the plate straight away
-        if (reduceMotion) $("#diningPrev, #diningNext").on("click", () => { plate.style.transform = `rotate(${plateTurn}deg)`; });
     }
 
     /* ---------------- Footer water ---------------- */
